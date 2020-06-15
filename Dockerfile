@@ -19,9 +19,9 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 COPY php.ini /etc/php5/apache2/php.ini
-COPY app/* /var/www/html/dvwa/
+COPY app /var/www/html/dvwa/
 
-COPY config/config.inc.php /var/www/html/config/
+COPY config/config.inc.php /var/www/html/dvwa/config/
 
 RUN chown www-data:www-data -R /var/www/html && \
     rm /var/www/html/index.html
@@ -33,4 +33,5 @@ RUN service mysql start && \
 EXPOSE 80
 
 COPY start.sh /
+RUN chmod +x /start.sh
 ENTRYPOINT ["/start.sh"]
