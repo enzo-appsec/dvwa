@@ -41,7 +41,7 @@ pipeline {
             steps {
                 // zip archive for Veracode scanning.  Only include stuff we need,
                 //  aka skip things like the external directory
-                zip zipFile: 'upload.zip', archive: false, glob: '*.php,dvwa/**,hackable/**,vulnerabilities/**'
+                zip zipFile: 'upload.zip', archive: false, glob: 'app/*.php,app/dvwa/**,app/hackable/**,app/vulnerabilities/**'
 
                 script {
                     if(isUnix() == true) {
@@ -75,7 +75,7 @@ pipeline {
                 sh 'docker version'
 
                 ansiColor('xterm') {
-                    sh 'docker build -t nodegoat:${BUILD_TAG} .'
+                    sh 'docker build -t dvwa:${BUILD_TAG} .'
                 }
                 
                 // split into separate stage??

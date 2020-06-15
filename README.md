@@ -25,7 +25,6 @@ The instructions below assume you are building using the Jenkins installed on yo
 You will need the following plugins added to Jenkins, beyond what's already here in the 2019.4 images:
 
 * Pipeline Utility Steps
-* NodeJS
 * AnsiColor
 
 Goto Jenkins --> Manage Jenkins --> Manage Plugins and add these
@@ -37,11 +36,6 @@ For Windows only, you will probably need to tell git to handle long filenames (y
 
 Goto Jenkins --> Manage Jenkins --> Global Tool Configuration and setup the tools
 
-#### 2.1 NodeJS
-
-Add a NodeJS installation like the following (the names are important, so match them)
-
-![NodeJS config](./doc/images/NodeJS_config.jpg)
 
 ### 3. Configure Credentials in Jenkins 
 
