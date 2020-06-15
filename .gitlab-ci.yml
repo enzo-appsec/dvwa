@@ -37,9 +37,7 @@ dockerize:
         - docker:19.03.0-dind
     before_script:
         - apk add --update python3 py-pip
-        - which pip
-        - which pip3
-        - pip3 install awscli
+        - pip install awscli
     script:
         - $(aws ecr get-login --no-include-email --region us-east-2)
         - docker build -t dvwa:$CI_PIPELINE_ID .
